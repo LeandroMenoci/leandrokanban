@@ -2,6 +2,8 @@ package com.kanban.portifolio_kanban.service;
 
 import com.kanban.portifolio_kanban.dto.TaskCreateRequest;
 import com.kanban.portifolio_kanban.dto.TaskResponse;
+import com.kanban.portifolio_kanban.dto.TaskUpdateRequest;
+import com.kanban.portifolio_kanban.exception.TaskNotFoundException;
 import com.kanban.portifolio_kanban.model.Task;
 import com.kanban.portifolio_kanban.model.TaskStatus;
 import com.kanban.portifolio_kanban.repository.TaskRepository;
@@ -29,6 +31,34 @@ public class TaskService {
 
         Task saved = taskRepository.save(task);
         return toResponse(saved);
+    }
+
+    @Transactional
+    public TaskResponse update(Long id, TaskUpdateRequest request){
+        Task task = taskRepository.findById(id).orElseThrow(() -> new TaskNotFoundException(id));
+
+        if (request.title() != null && !request.title().isBlank()) {
+            task.setTitle(request.title().trim());
+        }
+        if (request.description() != null) {
+            task.setDescription(request.description());
+        }
+        if (request.status() != null) {
+            task.setPriority(request.priority());
+        }
+        if (request.priority() != null) {
+            task.setPriority(request.priority());
+        }
+
+        return toResponse(task);
+    }
+
+    @Transactional
+    public void delete(Long id){
+        if (!taskRepository.existsById(id)) {
+            throw new TaskNotFoundException(id);
+        }
+        taskRepository.deleteById(id);
     }
 
     @Transactional(readOnly = true)
