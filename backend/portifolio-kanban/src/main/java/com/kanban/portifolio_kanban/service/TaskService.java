@@ -44,7 +44,7 @@ public class TaskService {
             task.setDescription(request.description());
         }
         if (request.status() != null) {
-            task.setPriority(request.priority());
+            task.setStatus(request.status());
         }
         if (request.priority() != null) {
             task.setPriority(request.priority());
