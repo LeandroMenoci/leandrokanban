@@ -1,6 +1,4 @@
 import { Suspense } from "react";
-import { getTasks } from "./services/taskServices";
-import { Task } from "./types/task";
 import { TasksLoader } from "./components/TasksLoader";
 
 
