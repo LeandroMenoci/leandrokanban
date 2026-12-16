@@ -28,7 +28,7 @@ export function TaskForm({onCreateTask}: TaskFormProps) {
         try{ 
             await onCreateTask({
                 title: trimmedTitle,
-                desciption: description.trim() || undefined,
+                description: description.trim() || undefined,
                 priority,
             });
 
@@ -53,7 +53,7 @@ export function TaskForm({onCreateTask}: TaskFormProps) {
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     disabled={submitting}
-                    className="rounded-lg border border-slate-300 px-3 py-2 txt-sm text-slate-900 md:col-span-2"
+                    className="rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 md:col-span-2"
                 />
 
                 <select
@@ -64,13 +64,13 @@ export function TaskForm({onCreateTask}: TaskFormProps) {
                 >
                     <option value="LOW">Prioridade: Baixa</option>
                     <option value="MEDIUM">Prioridade: Média</option>
-                    <option value="HIGH">Priordade: Alta</option>
+                    <option value="HIGH">Prioridade: Alta</option>
                 </select>
 
                 <button
                 type="submit"
                 disabled={submitting}
-                className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-whit hover:bg-slate-800 disabled:opacity-50"
+                className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 disabled:opacity-50"
                 >
                     {submitting ? "Salvando..." : "Adicionar tarefa"}
                 </button>

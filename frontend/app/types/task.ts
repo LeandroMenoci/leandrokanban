@@ -14,7 +14,7 @@ export interface Task{
 
 export interface CreateTaskPayload {
     title: string;
-    desciption?: string;
+    description?: string;
     priority: TaskPriority;
 }
 

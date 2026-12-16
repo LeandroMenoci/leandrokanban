@@ -1,6 +1,6 @@
-"use cliente"
+"use client"
 
-import React, { use, useState } from "react";
+import React, { useState } from "react";
 import { CreateTaskPayload, Task, TaskStatus } from "../types/task"
 import { createTask, deleteTask, getTasks, updateTask } from "../services/taskServices";
 import { TaskForm } from "./TaskForm";
@@ -99,7 +99,7 @@ export function KanbanBoard({initialTasks}: KanbanBoardProps){
                     placeholder="Bucar por título..."
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    className="w-full max-w-sm rounded-lg border - border-slate-300 bg-white px-3 py-2 text-sm text-slate-900"
+                    className="w-full max-w-sm rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900"
                 />
                 <button
                     type="submit"
@@ -111,7 +111,7 @@ export function KanbanBoard({initialTasks}: KanbanBoardProps){
                     <button
                         type="button"
                         onClick={handleClearSearch}
-                        className="rounded-lg border border-slate-300 bg-white - px-3 py-2 text-sm text-slate-700 hover:bg-slate-50"
+                        className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 hover:bg-slate-50"
                     >
                         Limpar
                     </button>
@@ -142,8 +142,8 @@ export function KanbanBoard({initialTasks}: KanbanBoardProps){
 
                             <div className="space-y-3">
                                 {columnTasks.length === 0 ? (
-                                    <p className="pu-6 text-center text-xs text-slate-400">
-                                        Nenhuma tarefa nesta colunas.
+                                    <p className="py-6 text-center text-xs text-slate-400">
+                                        Nenhuma tarefa nesta coluna.
                                     </p>
                                 ) : (
                                     columnTasks.map((task) => (
